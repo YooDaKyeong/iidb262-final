@@ -1,9 +1,625 @@
-.wrapper {
-  margine-inline: auto;
-  max-width: 80rem;
-  padding-inline: 2.5rem;
+:root {
+  --black: #161616;
+  --cream: #fffcea;
+  --red: #d7261e;
+  --blue: #2866db;
 }
 
-.flow > *:has(+ *) {
-  margin-block-start: 1em;
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+body {
+  background: #dedede;
+  color: var(--cream);
+}
+
+.poster {
+  width: 100%;
+  max-width: 1440px;
+  aspect-ratio: 1440 / 1024;
+  margin: 0 auto;
+  position: relative;
+  container-type: inline-size;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--black);
+}
+
+.poster-header,
+.poster-footer {
+  position: absolute;
+  left: 3.35%;
+  right: 3.35%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  z-index: 6;
+  font-family: "JetBrains Mono", monospace;
+  font-size: clamp(10px, 1.111cqw, 16px);
+  font-weight: 400;
+  letter-spacing: 0.0825em;
+  line-height: 1.03125;
+}
+
+.poster-header {
+  top: 5.4%;
+  padding-bottom: 0.65%;
+  border-bottom: 1px solid #aaa69c;
+}
+.poster-footer {
+  bottom: 5%;
+  padding-top: 0.65%;
+  border-top: 1px solid #aaa69c;
+}
+.footer-action {
+  color: var(--red);
+}
+
+.title {
+  position: absolute;
+  margin: 0;
+  font-family: "Archivo", Impact, sans-serif;
+  font-weight: 900;
+  font-variation-settings:
+    "wdth" 62,
+    "wght" 900;
+  font-size: 26.52cqw;
+  line-height: 0.78;
+  letter-spacing: -0.021em;
+  white-space: nowrap;
+  z-index: 1;
+}
+
+.title-why {
+  left: 3.35%;
+  top: 11.7%;
+}
+.title-red {
+  color: var(--red);
+  right: 3.35%;
+  bottom: 9.3%;
+}
+
+.description {
+  position: absolute;
+  width: clamp(155px, 20cqw, 288px);
+  margin: 0;
+  z-index: 4;
+  font-family: "JetBrains Mono", monospace;
+  font-size: clamp(10px, 0.9722cqw, 14px);
+  font-weight: 400;
+  line-height: 1.393;
+  letter-spacing: 0;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  text-wrap: pretty;
+}
+.description-left {
+  top: 52%;
+  left: 3.35%;
+  text-align: left;
+}
+.description-right {
+  top: 52%;
+  right: 3.35%;
+  text-align: right;
+}
+
+.visual {
+  position: absolute;
+  width: 51%;
+  aspect-ratio: 1;
+  top: 17.1%;
+  left: 25.3%;
+  z-index: 3;
+  --focus-blur: 0px;
+}
+
+.scenery {
+  position: absolute;
+  inset: 8.7%;
+  border-radius: 50%;
+  overflow: hidden;
+  z-index: 2;
+  filter: blur(var(--focus-blur));
+  transition: filter 0.25s linear;
+}
+.house {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity 0.4s ease;
+}
+.house-blue {
+  opacity: 0;
+}
+
+/* 두 원은 화면 폭(cqw)에 따라 연속 회전하고 멈춘 구간이 없습니다. */
+.ring-red {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  z-index: 4;
+  transform-origin: 50% 50%;
+  transform: rotate(
+    clamp(0deg, calc((1440px - 100cqw) / 1px * 0.15deg), 160deg)
+  );
+  pointer-events: none;
+}
+.ring-dotted {
+  position: absolute;
+  inset: -3%;
+  z-index: 3;
+  border: clamp(1px, 0.2cqw, 3px) dotted var(--cream);
+  border-radius: 50%;
+  transform-origin: 50% 50%;
+  transform: rotate(
+    clamp(-125deg, calc((100cqw - 1440px) / 1px * 0.117deg), 0deg)
+  );
+  pointer-events: none;
+}
+.why-blue {
+  display: none;
+}
+
+/* 데스크톱과 태블릿 사이: 너비가 멀어질수록 초점이 흐려짐 */
+@media (min-width: 1105px) and (max-width: 1439px) {
+  .visual {
+    --focus-blur: clamp(0px, calc(30.24px - 2.1cqw), 7px);
+  }
+}
+@media (min-width: 769px) and (max-width: 1104px) {
+  .visual {
+    --focus-blur: clamp(0px, calc(2.083cqw - 16px), 7px);
+  }
+}
+
+/* 태블릿: 가로 타이포에서 대각선 타이포로 변경 */
+@media (max-width: 900px) and (min-width: 601px) {
+  .poster {
+    aspect-ratio: 768 / 1024;
+  }
+  .poster-header,
+  .poster-footer {
+    left: 4.2%;
+    right: 4.2%;
+    font-size: clamp(9px, 1.43cqw, 11px);
+  }
+  .poster-header {
+    top: 4.9%;
+  }
+  .poster-footer {
+    bottom: 4.8%;
+  }
+
+  .title {
+    font-size: 40cqw;
+  }
+  .title-why {
+    top: 25%;
+    left: -10%;
+    transform: rotate(-22deg);
+    transform-origin: 40% 50%;
+  }
+  .title-red {
+    bottom: 13%;
+    right: 3%;
+    transform: rotate(-22deg);
+    transform-origin: 60% 50%;
+  }
+
+  .visual {
+    width: 73%;
+    top: 31%;
+    left: 13.5%;
+  }
+
+  .house-red {
+    opacity: 0;
+  }
+
+  .house-blue {
+    opacity: 1;
+  }
+
+  .description {
+    font-size: clamp(10px, 1.45cqw, 12px);
+  }
+  .description-left {
+    width: 31%;
+    top: 76%;
+    left: 4.2%;
+  }
+  .description-right {
+    width: 32%;
+    top: 13.5%;
+    right: 4.2%;
+  }
+
+  .why-blue {
+    display: block;
+    position: absolute;
+    top: 30%;
+    right: 40%;
+    margin: 0;
+    z-index: 5;
+    color: var(--cream);
+    transform: rotate(53deg);
+    transform-origin: center;
+    font:
+      900 clamp(20px, 4.1cqw, 34px)/1 "Archivo",
+      Impact,
+      sans-serif;
+    font-variation-settings:
+      "wdth" 62,
+      "wght" 900;
+    white-space: nowrap;
+  }
+  .why-blue strong {
+    color: var(--blue);
+  }
+}
+
+/* 태블릿과 모바일 사이에서 다시 초점 흐림 */
+@media (max-width: 767px) and (min-width: 572px) {
+  .visual {
+    --focus-blur: clamp(0px, calc(27.36px - 3.56cqw), 7px);
+  }
+}
+@media (max-width: 571px) and (min-width: 376px) {
+  .visual {
+    --focus-blur: clamp(0px, calc(3.57cqw - 13.39px), 7px);
+  }
+}
+
+/* 모바일: 글자 방향과 설명 위치를 세로 포스터에 맞게 배치 */
+@media (max-width: 600px) {
+  .poster {
+    aspect-ratio: 375 / 1000;
+    min-height: 0;
+  }
+  .poster-header,
+  .poster-footer {
+    left: 7%;
+    right: 7%;
+    font-size: clamp(9px, 2.4cqw, 11px);
+  }
+  .poster-header {
+    top: 3.6%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    padding-bottom: 14px;
+  }
+  .poster-footer {
+    bottom: 4.2%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 9px;
+  }
+
+  .title {
+    font-size: 24cqw;
+  }
+  .title-why {
+    top: 20%;
+    left: 2.5%;
+    transform: translate(-19%, -10%) rotate(90deg);
+  }
+  .title-red {
+    top: 65%;
+    bottom: auto;
+    right: -3%;
+    transform: rotate(-90deg) translate(28%, -25%);
+  }
+
+  .visual {
+    width: 94%;
+    top: 34%;
+    left: 3%;
+  }
+
+  .description {
+    font-size: clamp(9px, 2.67cqw, 12px);
+    line-height: 1.4;
+  }
+  .description-left {
+    top: 74%;
+    left: 7%;
+    width: 40%;
+    text-align: left;
+  }
+  .description-right {
+    top: 19%;
+    right: 7%;
+    width: 38%;
+    text-align: right;
+  }
+  .house-blue {
+    opacity: 0;
+  }
+  .why-blue {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+  .visual {
+    --focus-blur: 0px !important;
+  }
+}
+
+/* 읽어야 하는 정보 영역은 제목/이미지의 장식적 겹침과 분리 */
+.poster-header span,
+.poster-footer span {
+  min-width: 0;
+}
+.description {
+  min-width: 0;
+  max-width: 100%;
+  hyphens: none;
+  line-break: strict;
+}
+
+/* 데스크톱 끝 구간: 제목과 설명문이 지나치게 커지지 않도록 제한 */
+@media (min-width: 901px) and (max-width: 1160px) {
+  .title {
+    font-size: 25cqw;
+  }
+  .description {
+    width: 18.5%;
+    font-size: clamp(10px, 1.04cqw, 12px);
+  }
+  .description-left {
+    left: 3.35%;
+    top: 54%;
+  }
+  .description-right {
+    right: 3.35%;
+    top: 54%;
+  }
+  .visual {
+    width: 49%;
+    left: 25.5%;
+    top: 19%;
+  }
+}
+
+/* 태블릿: 설명은 화면 모서리로, 제목은 중앙 비주얼 주변으로 배치 */
+@media (min-width: 601px) and (max-width: 900px) {
+  .title {
+    font-size: 30cqw;
+  }
+  .title-why {
+    top: 25%;
+    left: 11%;
+    transform: rotate(-22deg);
+    transform-origin: 40% 50%;
+  }
+  .title-red {
+    bottom: 12%;
+    right: 3.5%;
+    transform: rotate(-22deg);
+    transform-origin: 60% 50%;
+  }
+  .visual {
+    width: 69%;
+    left: 15.5%;
+    top: 33%;
+  }
+  .description {
+    font-size: clamp(9px, 1.28cqw, 11px);
+    line-height: 1.43;
+  }
+  .description-left {
+    left: 4.2%;
+    top: 79%;
+    width: 23%;
+  }
+  .description-right {
+    right: 4.2%;
+    top: 12.5%;
+    width: 27%;
+  }
+  .why-blue {
+    top: 100%;
+    right: 10%;
+    font-size: clamp(25px, 30cqw, 29px);
+  }
+  .ring-red {
+    width: 88%;
+    height: 88%;
+    top: 6%;
+    left: 6%;
+  }
+
+  .ring-dotted {
+    width: 96%;
+    height: 96%;
+    inset: 2%;
+  }
+}
+
+/* 태블릿 하단 너비: 고정 최소 글자 크기 때문에 밀리지 않도록 추가 축소 */
+@media (min-width: 601px) and (max-width: 710px) {
+  .description-left {
+    top: 78%;
+    width: 23%;
+  }
+  .description-right {
+    top: 13%;
+    width: 26%;
+  }
+  .why-blue {
+    right: 2%;
+    top: 40%;
+    font-size: 5cqw;
+  }
+}
+
+/* 모바일: 상단 설명과 세로 WHY, 하단 설명과 RED를 분리 */
+@media (max-width: 600px) {
+  .title {
+    font-size: clamp(86px, 24.7cqw, 142px);
+  }
+  .title-why {
+    top: 21%;
+    left: 2.5%;
+  }
+  .title-red {
+    top: 66%;
+    right: -2%;
+  }
+  .description {
+    font-size: clamp(9px, 2.55cqw, 11px);
+    line-height: 1.45;
+  }
+  .description-right {
+    top: 18.5%;
+    right: 7%;
+    width: 39%;
+  }
+  .description-left {
+    top: 75%;
+    left: 7%;
+    width: 34%;
+  }
+  .visual {
+    width: 88%;
+    left: 6%;
+    top: 34%;
+  }
+}
+
+@media (max-width: 410px) {
+  .description-right {
+    top: 15%;
+    width: 40%;
+  }
+  .description-left {
+    top: 74%;
+    width: 37%;
+  }
+  .title {
+    font-size: 24cqw;
+  }
+}
+
+/* 태블릿 전체 구성을 상단으로 이동: 피그마의 파란 지붕 시안에 맞춤 */
+@media (min-width: 601px) and (max-width: 900px) {
+  .title-why {
+    top: 19%;
+  }
+  .title-red {
+    bottom: 18%;
+  }
+  .visual {
+    top: 27%;
+  }
+  .description-left {
+    top: 72%;
+  }
+  .description-right {
+    top: 10.5%;
+  }
+  .why-blue {
+    top: 22%;
+  }
+}
+
+@media (min-width: 601px) and (max-width: 710px) {
+  .title-why {
+    top: 21%;
+  }
+  .title-red {
+    bottom: 19%;
+  }
+  .description-left {
+    top: 73%;
+  }
+  .description-right {
+    top: 11%;
+  }
+  .why-blue {
+    top: 23%;
+  }
+}
+@media (min-width: 601px) and (max-width: 900px) {
+  .why-blue {
+    top: 40%;
+    right: 0%;
+    transform: rotate(60deg);
+    transform-origin: center;
+  }
+}
+@media (min-width: 601px) and (max-width: 900px) {
+  .why-blue {
+    font-size: clamp(36px, 6.6cqw, 60px);
+
+    top: 38%;
+    right: -7%;
+
+    transform: rotate(67deg);
+    transform-origin: center;
+  }
+}
+@media (max-width: 600px) {
+  .title {
+    font-size: 32cqw;
+  }
+}
+@media (max-width: 600px) {
+  .title-red {
+    right: -12%;
+  }
+}
+@media (max-width: 600px) {
+  .title-red {
+    right: -6%;
+    transform: rotate(-90deg) translate(28%, -25%) translateY(50px);
+  }
+}
+@media (max-width: 600px) {
+  .title-why {
+    font-size: 38cqw;
+    top: 24%;
+    left: -9%;
+    transform: rotate(90deg) translateY(0);
+    transform-origin: center;
+  }
+
+  .title-red {
+    font-size: 40cqw;
+    top: 64%;
+    right: -16%;
+    bottom: auto;
+    transform: rotate(-90deg) translateY(0);
+    transform-origin: center;
+  }
+}
+.description {
+  line-height: 1.7;
+}
+@media (max-width: 600px) {
+  .description-right {
+    top: 18%;
+  }
 }

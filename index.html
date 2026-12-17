@@ -6,25 +6,63 @@
     <title>[IIDB262] 유다경 202420295</title>
     <link rel="stylesheet" href="./style/reset.css" />
     <link rel="stylesheet" href="./style/style.css" />
+    <script
+      src="https://mcp.figma.com/mcp/html-to-design/capture.js"
+      async
+    ></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62,900&family=JetBrains+Mono:wght@400&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
   </head>
   <body>
-    <div class="wrapper flow">
-      <h1>제목이 여기</h1>
-      <h2>소제목 여기</h2>
-      <p>
-        Lorem ipsum dolor sit amet consectetur adipisicing elit. Alias
-        voluptatem inventore et nostrum sed accusamus, quae, sunt omnis amet
-        cumque fuga exercitationem illum? Recusandae labore illo, fugiat
-        voluptates iure accusamus eos quaerat, enim delectus obcaecati incidunt
-        quod? Molestiae magnam ipsam saepe eveniet aperiam fugiat amet
-        reprehenderit quidem fugit, aliquid eius excepturi corrupti, nihil
-        blanditiis voluptas nesciunt quod voluptate quaerat cum qui quia quis
-        dolore quas aliquam. Modi accusantium obcaecati magni iusto repudiandae,
-        quae tempore harum dolore aut odit quidem provident incidunt? Dolores
-        corrupti iusto eius, provident odit reprehenderit asperiores fugit
-        aperiam sint rerum sapiente, ullam blanditiis, quis incidunt pariatur
-        cupiditate!
+    <main class="poster">
+      <header class="poster-header">
+        <span>POSTER NO. 07 — OPTICS</span>
+        <span>AUTOREFRACTOR FIXATION TARGET</span>
+        <span>λ 380–750 NM</span>
+      </header>
+
+      <h1 class="title title-why">WHY</h1>
+      <h2 class="title title-red">RED?</h2>
+
+      <p class="description description-left">
+        긴 길, 지평선 위의 작은 집. 시력검사 기계 속 풍경은 눈이 바라볼 하나의
+        표적이 된다. 그 중심에는 빨간 지붕의 집이 있다.
       </p>
-    </div>
+      <p class="description description-right">
+        왜 하필 빨간색일까? 초록 들판 위의 빨간 지붕. 파란색이었다면 달랐을까?
+        색상 대비는 시선의 집중에 어떤 영향을 미칠까?
+      </p>
+
+      <div
+        class="visual"
+        role="img"
+        aria-label="초록 들판과 파란 하늘 중앙의 작은 집. 큰 화면에서는 빨간 지붕, 태블릿 크기에서는 파란 지붕으로 바뀐다."
+      >
+        <div class="ring-dotted" aria-hidden="true"></div>
+        <img
+          class="ring-red"
+          src="assets/red-ring.svg"
+          alt=""
+          aria-hidden="true"
+        />
+        <div class="scenery" aria-hidden="true">
+          <img class="house house-red" src="assets/house-red.png" alt="" />
+          <img class="house house-blue" src="assets/house-blue.png" alt="" />
+        </div>
+      </div>
+
+      <p class="why-blue">“WHY NOT <strong>BLUE?</strong>”</p>
+
+      <footer class="poster-footer">
+        <span class="footer-action">RESIZE TO REFOCUS ↔</span>
+        <span>같은 풍경, 다른 지붕</span>
+        <span>WHY RED? — 2026</span>
+      </footer>
+    </main>
   </body>
 </html>
